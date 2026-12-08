@@ -1,109 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTube 逐字稿小幫手 — 貼上網址，一鍵把影片變成文字</title>
-  <style>
-    :root {
-      --bg: #fdfbf7;
-      --card: #ffffff;
-      --card2: #f4f1ea;
-      --fg: #292524;
-      --muted: #78716c;
-      --accent: #ea580c;
-      --line: #e7e5e4;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.8;
-    }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
-    .badge { display: inline-block; font-size: 13px; background: #ffedd5; color: #c2410c; padding: 4px 12px; border-radius: 999px; font-weight: 600; }
-    h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.25; margin: 14px 0 12px; }
-    .lede { font-size: 17px; color: var(--muted); }
-    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-    .tags span { font-size: 13.5px; color: #44403c; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 14px; }
-    .card { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: 0 6px 24px rgba(41, 37, 36, 0.05); }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; background: var(--card2); border-radius: 14px; padding: 6px; margin-bottom: 18px; }
-    .tabs button { background: transparent; border: 0; color: var(--muted); font-size: 15px; font-weight: 600; padding: 11px; border-radius: 10px; cursor: pointer; }
-    .tabs button.active { background: var(--accent); color: #ffffff; }
-    .input-group { display: flex; gap: 10px; flex-wrap: wrap; }
-    input { flex: 1; min-width: 240px; border: 2px solid #d6d3d1; border-radius: 12px; padding: 14px 16px; font-size: 16px; }
-    input:focus { outline: none; border-color: var(--accent); }
-    .btn-main { background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 14px 24px; font-size: 16px; font-weight: 600; cursor: pointer; }
-    .btn-main:hover { background: #c2410c; }
-    .note { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
-    .section { margin-top: 40px; }
-    .section h2 { font-size: 22px; margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-    .box h3 { font-size: 17px; margin-bottom: 6px; color: var(--accent); }
-    .box p { font-size: 14.5px; color: var(--muted); }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube 逐字稿小幫手</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">✨ 免費線上小工具</span>
-    <h1>YouTube 逐字稿小幫手</h1>
-    <p class="lede">不用再邊看影片邊辛苦打字！只要貼上 YouTube 網址，就能立刻把影片對話變成可搜尋、可複製的文字稿。</p>
-    <div class="tags">
-      <span>✅ 免註冊直接用</span>
-      <span>⏱️ 自動標註時間點</span>
-      <span>🌍 支援多國語言翻譯</span>
-    </div>
-
-    <div class="card">
-      <div class="tabs">
-        <button class="active" onclick="setTab(this, '請貼上 YouTube 影片網址（例如：https://youtu.be/...）')">🔗 單支影片網址</button>
-        <button onclick="setTab(this, '請輸入想搜尋的影片關鍵字...')">🔍 關鍵字找影片</button>
-        <button onclick="setTab(this, '請貼上 YouTube 播放清單網址...')">📑 整份播放清單</button>
-      </div>
-      <div class="input-group">
-        <input id="urlInput" type="text" placeholder="請貼上 YouTube 影片網址（例如：https://youtu.be/...）" />
-        <button class="btn-main" onclick="goTool()">取得逐字稿 ↗</button>
-      </div>
-      <p class="note">💡 說明：點擊按鈕後，會自動為你開啟外部解析工具（lynote.ai）進行字幕擷取。</p>
-    </div>
-
-    <div class="section">
-      <h2>這個小幫手可以幫你做什麼？</h2>
-      <div class="grid">
-        <div class="box">
-          <h3>📖 閱讀比看影片更快</h3>
-          <p>40 分鐘的演講或教學，只要花 4 分鐘就能快速掃描重點，直接用關鍵字搜尋你想找的那句話。</p>
+  <main>
+    <header>
+      <h1>YouTube<br>逐字稿小幫手</h1>
+      <p>貼上影片網址、搜尋關鍵字，或從播放清單開始。</p>
+    </header>
+    <form id="transcript" novalidate>
+      <fieldset>
+        <legend>選擇來源</legend>
+        <div class="modes">
+          <label><input type="radio" name="mode" value="video" checked><span>單支影片</span></label>
+          <label><input type="radio" name="mode" value="keyword"><span>關鍵字</span></label>
+          <label><input type="radio" name="mode" value="playlist"><span>播放清單</span></label>
         </div>
-        <div class="box">
-          <h3>📝 學生與創作者救星</h3>
-          <p>整理線上課程筆記、把影片改寫成部落格文章或會議紀錄，不用再每 20 秒按一次暫停。</p>
-        </div>
-        <div class="box">
-          <h3>⏱️ 精準對應時間軸</h3>
-          <p>每句話前面都會附上時間標記，剪片找素材或引用他人語錄時，一秒就能回到影片原處。</p>
-        </div>
-        <div class="box">
-          <h3>🌐 輕鬆跨語言學習</h3>
-          <p>看外語影片不再吃力，先把原文字幕抓出來，再一鍵翻譯成中文對照閱讀。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function setTab(btn, placeholderText) {
-      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('urlInput').placeholder = placeholderText;
-    }
-    function goTool() {
-      const val = document.getElementById('urlInput').value.trim();
-      const target = val ? 'https://lynote.ai/?q=' + encodeURIComponent(val) : 'https://lynote.ai/';
-      window.open(target, '_blank');
-    }
-  </script>
+      </fieldset>
+      <label id="query-label" for="query">YouTube 影片網址</label>
+      <input id="query" type="text" inputmode="url" required autocomplete="off" spellcheck="false"
+        placeholder="https://youtu.be/…" aria-describedby="hint error">
+      <p id="hint">可使用一般影片、Shorts 或直播網址。</p>
+      <p id="error" aria-live="polite"></p>
+      <button type="submit">前往逐字稿工具</button>
+      <p id="destination">將在新分頁開啟 Lynote。若欄位為空，可貼上這裡的網址。</p>
+    </form>
+    <figure>
+      <figcaption>逐字稿示意</figcaption>
+      <dl>
+        <div><dt>00:00</dt><dd>今天我們來練習整理訪談逐字稿。</dd></div>
+        <div><dt>00:08</dt><dd>先圈出想引用的句子，再記下它在影片中的時間。</dd></div>
+        <div><dt>00:16</dt><dd>回到影片確認上下文，就可以開始寫筆記了。</dd></div>
+      </dl>
+    </figure>
+  </main>
 </body>
 </html>
